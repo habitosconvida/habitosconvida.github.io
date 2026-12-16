@@ -1,0 +1,159 @@
+/* ---------- Colores y letras: cámbialos aquí ---------- */
+:root {
+  --bosque: #0f4c43;     /* verde profundo: fondos y títulos */
+  --texto-color: #16332f;
+  --hoja: #2c9c6e;       /* verde fresco */
+  --sol: #ffc145;        /* amarillo sol */
+  --guayaba: #f47c83;    /* rosado guayaba */
+  --cielo: #cdeaf6;      /* azul cielo */
+  --noche: #37437f;      /* azul noche */
+  --niebla: #eff8f4;     /* verde muy claro */
+  --blanco: #ffffff;
+  --cielo-a: #f2e2e6;    /* la portada cambia estos dos según la edad */
+  --cielo-b: #f9f3e4;
+  --titulos: "Gabarito", "Trebuchet MS", sans-serif;
+  --texto: "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 1.125rem/1.6 var(--texto); color: var(--texto-color); background: var(--blanco); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 800; line-height: 1.08; text-wrap: balance; color: var(--bosque); }
+h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -.01em; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--noche); outline-offset: 3px; }
+.ancho { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.intro { max-width: 60ch; margin-top: 1rem; }
+
+/* ---------- Menú ---------- */
+.menu { background: var(--cielo-a); }
+.menu .ancho { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: center; padding-block: 1rem; }
+.marca { font: 800 1.5rem var(--titulos); color: var(--bosque); text-decoration: none; margin-right: auto; }
+.menu ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; list-style: none; }
+.menu li a { display: inline-block; padding: .6rem 0; text-decoration: none; }
+.menu li a:hover { text-decoration: underline; }
+
+/* ---------- Portada: el paisaje cambia con la edad ---------- */
+.portada { --p: 0; background: linear-gradient(var(--cielo-a), var(--cielo-b)); overflow: hidden; }
+.portada-texto { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 3rem; align-items: start; padding-top: clamp(1.25rem, 4vw, 3rem); }
+.portada h1 { font-size: clamp(2.6rem, 7vw, 5.25rem); line-height: 1; letter-spacing: -.02em; max-width: 12ch; }
+.edad-bloque { justify-self: end; background: var(--blanco); border-radius: 28px; padding: 1.5rem 1.75rem; width: min(100%, 320px); }
+.edad-frase { font: 700 1.5rem/1.2 var(--titulos); color: var(--bosque); display: block; }
+.edad-fila { display: flex; align-items: baseline; gap: .75rem; margin: .5rem 0 1.25rem; }
+.edad-numero { width: 100%; min-width: 0; font: 800 5.5rem/1 var(--titulos); color: var(--bosque); letter-spacing: -.02em; background: transparent; border: 0; border-bottom: 5px solid var(--sol); border-radius: 0; padding: 0; font-variant-numeric: tabular-nums; }
+.edad-numero::placeholder { color: #bcd3cb; opacity: 1; }
+.edad-numero:focus { outline: 0; border-bottom-color: var(--hoja); }
+.edad-anos { font: 700 1.5rem var(--titulos); color: var(--bosque); }
+.edad-bloque .boton { width: 100%; }
+.edad-ayuda { margin-top: .75rem; font-size: 1rem; text-align: center; }
+.edad-error { color: #a3263a; font-weight: 700; font-size: 1rem; line-height: 1.4; }
+.edad-error:not(:empty) { margin-top: .5rem; }
+.paisaje { position: relative; height: clamp(300px, 34vw, 400px); }
+.cerros { position: absolute; inset: auto 0 0; width: 100%; height: 72%; display: block; }
+.pista { position: absolute; inset: 0; }
+.sol, .arbol { position: absolute; left: calc(22px + (100% - 44px) * var(--p)); pointer-events: none; }
+.sol { width: clamp(90px, 12vw, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 18px rgb(255 193 69 / .28), 0 0 0 42px rgb(255 193 69 / .16); transform: translateX(-50%); bottom: calc(36% + 22% * var(--arco, 0)); }
+.arbol { bottom: 92px; width: clamp(130px, 17vw, 205px); transform: translateX(-50%) scale(calc(.3 + .7 * var(--p))); transform-origin: 50% 100%; }
+.arbol svg { display: block; width: 100%; height: auto; overflow: visible; }
+.linea { position: absolute; inset: auto 0 18px; }
+.linea input { appearance: none; -webkit-appearance: none; width: 100%; height: 48px; margin: 0; background: transparent; cursor: grab; display: block; }
+.linea input:active { cursor: grabbing; }
+.linea input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #8fd3b4; }
+.linea input::-moz-range-track { height: 8px; border-radius: 4px; background: #8fd3b4; }
+.linea input::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; margin-top: -18px; border-radius: 50%; background: var(--blanco); border: 10px solid var(--sol); }
+.linea input::-moz-range-thumb { width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; background: var(--blanco); border: 10px solid var(--sol); }
+.linea input:focus-visible { outline-color: var(--blanco); }
+.linea-extremos { display: flex; justify-content: space-between; color: var(--blanco); }
+.semana-ideal { background: var(--bosque); color: var(--blanco); padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem); }
+.semana-ideal h2 { color: var(--blanco); font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.semana-ideal dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 2rem; margin-top: 1.25rem; }
+.semana-ideal dt { font: 700 1.35rem/1.2 var(--titulos); color: var(--sol); margin-bottom: .25rem; }
+
+/* ---------- Consejos según la edad ---------- */
+.consejos { background: #fff3d3; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.consejos h2:focus { outline: 0; }
+.consejos-lista { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); }
+.consejos-lista svg { display: block; width: 72px; height: 72px; margin-bottom: 1rem; }
+.consejos-lista h3 { font-size: 1.6rem; margin-bottom: .4rem; }
+.consejos-pie { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+
+/* ---------- Hábitos ---------- */
+.habitos { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.habito { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(3rem, 6vw, 4.5rem); }
+.habito:nth-of-type(even) .dibujo { order: 2; }
+.habito:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.dibujo { border-radius: 28px; overflow: hidden; }
+.dibujo svg { display: block; width: 100%; height: auto; }
+.habito h3 { font-size: clamp(1.9rem, 3.8vw, 2.75rem); margin-bottom: .75rem; }
+.para-quien { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; margin-top: 1.5rem; }
+.para-quien h4 { margin: 0 0 .25rem; font: 700 1.2rem/1.3 var(--titulos); color: #1a7552; }
+
+/* ---------- Longevidad ---------- */
+.longevidad { background: var(--bosque); color: var(--blanco); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.longevidad h2, .longevidad h3 { color: var(--blanco); }
+.longevidad :focus-visible { outline-color: var(--sol); }
+.comparacion { margin-top: 3rem; display: grid; gap: 2.25rem; }
+.comparacion h3 { font-size: 1.6rem; margin-bottom: .75rem; }
+.barra { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; align-items: center; margin-top: .6rem; }
+.barra-pista { display: flex; align-items: center; gap: .75rem; }
+.barra-color { height: 2.75rem; background: #6fa99b; border-radius: 0 22px 22px 0; width: calc((100% - 6.5rem) * var(--v)); }
+.barra.todos .barra-color { background: var(--sol); }
+.barra-pista b { white-space: nowrap; }
+.nota { max-width: 68ch; margin-top: 2rem; color: #d6ebe4; font-size: 1.0625rem; }
+.dejar { margin-top: clamp(3rem, 7vw, 5rem); }
+.dejar h3 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); max-width: 24ch; }
+.dejar ol { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.dejar li { border-top: 4px solid var(--guayaba); padding-top: .75rem; }
+.dejar strong { display: block; font: 800 2rem/1.15 var(--titulos); color: #ffb3b5; }
+
+/* ---------- Mi semana ---------- */
+.registro { background: var(--niebla); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.registro table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+.registro th, .registro td { padding: .5rem 0; text-align: center; border-bottom: 1px solid #cfe3da; }
+.registro tr th:first-child { text-align: left; font-weight: 700; padding-right: 1rem; }
+.registro td label { display: inline-grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.registro input { appearance: none; -webkit-appearance: none; width: 34px; height: 34px; margin: 0; border-radius: 50%; border: 2px solid #6d8f86; background: var(--blanco); cursor: pointer; transition: transform .15s; }
+.registro input:checked { border-color: var(--bosque); background: var(--color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c43' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 24px no-repeat; transform: scale(1.1); }
+.registro-pie { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
+.registro-pie p { font-weight: 700; max-width: 70ch; text-wrap: balance; }
+.boton { font: 700 1.0625rem var(--texto); color: var(--blanco); background: var(--bosque); border: 0; border-radius: 999px; padding: .85rem 1.4rem; cursor: pointer; }
+a.boton { display: inline-block; text-decoration: none; }
+.boton:hover { background: #17695c; }
+.boton-claro { color: var(--bosque); background: transparent; box-shadow: inset 0 0 0 2px var(--bosque); }
+.boton-claro:hover { color: var(--blanco); }
+
+/* ---------- Pie ---------- */
+.pie { padding-block: 3.5rem; font-size: 1.0625rem; }
+.pie .ancho { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
+.pie h2 { font-size: 1.6rem; margin-bottom: .75rem; }
+.pie ul { padding-left: 1.2rem; }
+.pie li { margin-bottom: .4rem; }
+
+/* ---------- Celular y tableta ---------- */
+@media (max-width: 900px) { .semana-ideal dl, .consejos-lista { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .portada-texto, .habito, .habito:nth-of-type(even), .pie .ancho { grid-template-columns: minmax(0, 1fr); }
+  .habito:nth-of-type(even) .dibujo { order: 0; }
+  .edad-bloque { justify-self: stretch; width: 100%; }
+  .menu ul { gap: 0 1rem; font-size: 1rem; }
+  .paisaje { height: 330px; }
+  .marca { width: 100%; }
+  .dejar ol { grid-template-columns: 1fr 1fr; }
+  .barra { grid-template-columns: 1fr; gap: .25rem; }
+  /* La tabla pone el nombre del hábito encima de sus siete días */
+  .registro table, .registro tbody, .registro thead { display: block; }
+  .registro tr { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid #cfe3da; }
+  .registro thead th:first-child { display: none; }
+  .registro tbody th { grid-column: 1 / -1; padding: .75rem 0 0; }
+  .registro th, .registro td { border-bottom: 0; }
+  .registro td { padding: .15rem 0 .5rem; }
+  .registro td label { width: 100%; }
+}
+@media (max-width: 560px) {
+  .consejos-lista { grid-template-columns: 1fr; gap: 1.75rem; }
+  .consejos-lista li { display: grid; grid-template-columns: 56px 1fr; gap: 0 1rem; }
+  .consejos-lista svg { width: 56px; height: 56px; grid-row: span 2; }
+}
+@media (max-width: 480px) { .para-quien { grid-template-columns: 1fr; } .portada-texto { gap: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .registro input { transition: none; } }

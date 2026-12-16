@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Años con vida: hábitos saludables y longevidad</title>
+<meta name="description" content="Hábitos saludables para jóvenes y adultos, y por qué influyen en cuántos años vivimos y cómo los vivimos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="menu">
+  <div class="ancho">
+    <a class="marca" href="#inicio">Años con vida</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#habitos">Hábitos</a></li>
+        <li><a href="#longevidad">Longevidad</a></li>
+        <li><a href="#semana">Mi semana</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="ancho portada-texto">
+      <h1>Lo que haces hoy también cuenta a los 80</h1>
+      <form class="edad-bloque" id="form-edad" novalidate>
+        <label class="edad-frase" for="mi-edad">Escribe tu edad</label>
+        <div class="edad-fila">
+          <input class="edad-numero" id="mi-edad" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="35" aria-describedby="edad-ayuda edad-error">
+          <span class="edad-anos">años</span>
+        </div>
+        <button class="boton" type="submit">Ver mis consejos</button>
+        <p class="edad-ayuda" id="edad-ayuda">También puedes mover el sol.</p>
+        <p class="edad-error" id="edad-error" role="alert"></p>
+      </form>
+    </div>
+    <div class="paisaje">
+      <div class="ancho" style="position:relative;height:100%"><div class="sol"></div></div>
+      <svg class="cerros" viewBox="0 0 1440 290" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#a9dcc6" d="M0 120C140 40 260 20 400 80s240 70 380-10 290-70 420 0 180 50 240 20v200H0z"/>
+        <path fill="#5fbd94" d="M0 170c160-60 300-50 460 0s300 40 460-10 340-50 520 10v120H0z"/>
+        <path fill="#0f4c43" d="M0 176c240-30 480-24 720-8s480 18 720-6v128H0z"/>
+      </svg>
+      <div class="ancho" style="position:absolute;inset:0">
+        <div class="arbol">
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <path fill="#8a5a44" d="M90 220c4-40 2-70-4-100l12 2 4 26 10-30 11 4c-12 30-13 62-9 98z"/>
+            <g fill="#86c94f"><circle cx="100" cy="58" r="52"/><circle cx="52" cy="92" r="40"/><circle cx="150" cy="90" r="42"/><circle cx="100" cy="102" r="42"/></g>
+            <g fill="#a6dc6c"><circle cx="84" cy="44" r="26"/><circle cx="44" cy="84" r="18"/><circle cx="142" cy="78" r="20"/></g>
+            <g class="frutos" fill="#f47c83"><circle cx="66" cy="104" r="8"/><circle cx="112" cy="70" r="8"/><circle cx="160" cy="104" r="8"/><circle cx="118" cy="118" r="8"/><circle cx="88" cy="26" r="7"/><circle cx="34" cy="108" r="7"/></g>
+          </svg>
+        </div>
+        <div class="linea">
+          <input type="range" id="edad" aria-label="Tu edad" min="13" max="100" value="35">
+          <div class="linea-extremos" aria-hidden="true"><span>13 años</span><span>100 años</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="semana-ideal">
+      <div class="ancho">
+        <h2 id="etapa">Para una persona adulta</h2>
+        <dl aria-live="polite">
+          <div><dt>Dormir</dt><dd id="r-dormir">7 horas o más cada noche</dd></div>
+          <div><dt>Moverse</dt><dd id="r-mover">De 150 a 300 minutos de actividad moderada a la semana</dd></div>
+          <div><dt>Fuerza</dt><dd id="r-fuerza">2 o más días a la semana, con los músculos principales</dd></div>
+          <div><dt>Comer</dt><dd id="r-comer">Al menos 5 porciones de frutas y verduras al día</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="consejos" id="consejos" hidden>
+    <div class="ancho">
+      <h2 id="consejos-titulo" tabindex="-1"></h2>
+      <p class="intro" id="consejos-intro"></p>
+      <ul class="consejos-lista" id="consejos-lista"></ul>
+      <div class="consejos-pie">
+        <a class="boton" href="#semana">Registrar mi semana</a>
+        <button class="boton boton-claro" type="button" id="cambiar-edad">Cambiar mi edad</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="habitos" id="habitos">
+    <div class="ancho">
+      <h2>Cinco hábitos que te acompañan toda la vida</h2>
+      <p class="intro">No hay que empezarlos todos a la vez. Elige uno, hazlo fácil y repítelo hasta que salga solo.</p>
+
+      <article class="habito">
+        <div class="dibujo"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#cdeaf6"/><circle cx="318" cy="70" r="34" fill="#ffc145"/><path fill="#a9dcc6" d="M0 200c70-60 140-60 210-10s130 30 190-10v120H0z"/><path fill="#2c9c6e" d="M0 246c130-14 270-14 400 0v54H0z"/><g fill="none" stroke="#0f4c43" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="126" cy="206" r="46"/><circle cx="276" cy="206" r="46"/><path stroke="#f47c83" stroke-width="10" d="M126 206l36-74h84l-54 74zM162 132l30 74M246 132l30 74"/><path d="M152 112l10 20M136 112h34M246 132l-8-26h26"/></g><circle cx="192" cy="206" r="10" fill="#0f4c43"/></svg></div>
+        <div>
+          <h3>Mover el cuerpo</h3>
+          <p>Las personas que no se mueven lo suficiente tienen entre 20% y 30% más riesgo de morir que quienes sí lo hacen. Caminar, bailar, andar en bicicleta y hacer las tareas de la casa también cuentan.</p>
+          <div class="para-quien">
+            <div><h4>Si eres joven</h4><p>Busca algo que disfrutes: un deporte, el baile o ir en bicicleta a clases.</p></div>
+            <div><h4>Si eres adulto</h4><p>Camina una parte del trayecto al trabajo y levántate cada rato si trabajas sentado. Desde los 65, suma ejercicios de equilibrio.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="habito">
+        <div class="dibujo"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#37437f"/><circle cx="292" cy="82" r="44" fill="#ffe3a0"/><circle cx="274" cy="70" r="40" fill="#37437f"/><g fill="#fff"><circle cx="60" cy="56" r="4"/><circle cx="118" cy="96" r="3"/><circle cx="168" cy="42" r="4"/><circle cx="216" cy="104" r="3"/><circle cx="356" cy="150" r="4"/><circle cx="36" cy="132" r="3"/></g><rect x="44" y="138" width="16" height="140" rx="8" fill="#ffc145"/><rect x="340" y="196" width="16" height="82" rx="8" fill="#ffc145"/><rect x="52" y="226" width="296" height="32" rx="6" fill="#fff"/><rect x="66" y="184" width="92" height="44" rx="20" fill="#cdeaf6"/><circle cx="126" cy="178" r="27" fill="#c98662"/><path fill="#16332f" d="M99 178a27 27 0 0 1 46-19c-16 0-24 8-26 20-8 2-14 2-20-1z"/><path d="M126 184q6 5 12 0" fill="none" stroke="#16332f" stroke-width="3" stroke-linecap="round"/><path fill="#f47c83" d="M148 228c4-32 40-46 88-42 60 4 104 10 112 42v14H148z"/><path fill="#ffb3b5" d="M148 228c2-16 10-26 24-33 8 10 10 30 6 47h-30z"/></svg></div>
+        <div>
+          <h3>Dormir bien</h3>
+          <p>Acostarte y levantarte a la misma hora, en un cuarto tranquilo, fresco y silencioso, ayuda a descansar mejor. La cafeína en la tarde y las comidas pesadas en la noche lo dificultan.</p>
+          <div class="para-quien">
+            <div><h4>Si eres joven</h4><p>Deja el celular lejos de la cama y apaga las pantallas al menos 30 minutos antes de dormir.</p></div>
+            <div><h4>Si eres adulto</h4><p>Fija una hora para cerrar el trabajo. Si roncas fuerte o te levantas cansado casi siempre, consúltalo.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="habito">
+        <div class="dibujo"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#ffe2a6"/><path fill="#fff3d6" d="M0 236h400v64H0z"/><path fill="#2c9c6e" d="M110 160c-34-30-30-72-8-96 30 20 44 56 34 96z"/><path fill="#5fbd94" d="M146 160c-16-42 4-84 36-100 18 34 12 76-12 100z"/><circle cx="232" cy="124" r="42" fill="#f47c83"/><path fill="#2c9c6e" d="M232 90c-12-10-20-8-26-4 8 2 12 6 14 10 4-2 8-2 12 0 4-4 12-6 20-4-4-8-12-8-20-2z"/><path fill="#f58b3c" d="M276 164l44-88c10 2 18 8 22 16l-40 78z"/><path fill="none" stroke="#2c9c6e" stroke-width="7" stroke-linecap="round" d="M332 82l8-28M334 84l24-18"/><ellipse cx="178" cy="142" rx="34" ry="40" fill="#1a7552"/><ellipse cx="178" cy="142" rx="26" ry="32" fill="#d9ec9a"/><circle cx="178" cy="150" r="13" fill="#8a5a44"/><path fill="#0f4c43" d="M70 158h260c0 62-48 104-130 104S70 220 70 158z"/><path fill="#17695c" d="M62 152h276a8 8 0 0 1 0 16H62a8 8 0 0 1 0-16z"/></svg></div>
+        <div>
+          <h3>Comer variado</h3>
+          <p>Frutas, verduras, frijoles, lentejas, nueces y granos integrales son la base. La OMS recomienda menos de 5 gramos de sal al día, más o menos una cucharadita.</p>
+          <div class="para-quien">
+            <div><h4>Si eres joven</h4><p>Lleva una fruta contigo y toma agua en lugar de bebidas azucaradas la mayoría de los días.</p></div>
+            <div><h4>Si eres adulto</h4><p>Prueba la comida antes de echarle sal y cocina una porción extra de verduras para el día siguiente.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="habito">
+        <div class="dibujo"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#ffd3d3"/><path fill="#ffe9e6" d="M0 240h400v60H0z"/><path fill="#fff" d="M138 60h124l-14 192a12 12 0 0 1-12 11h-72a12 12 0 0 1-12-11z"/><path fill="#8fd0ea" d="M143 112h114l-10 136a8 8 0 0 1-8 7h-78a8 8 0 0 1-8-7z"/><path fill="#b9e3f3" d="M143 112h114l-2 18H145z"/><rect x="170" y="150" width="30" height="30" rx="6" fill="#e6f6fb" transform="rotate(14 185 165)"/><rect x="206" y="180" width="30" height="30" rx="6" fill="#e6f6fb" transform="rotate(-16 221 195)"/><circle cx="262" cy="70" r="36" fill="#f5b52e"/><circle cx="262" cy="70" r="28" fill="#fff0b8"/><g stroke="#f5b52e" stroke-width="4"><path d="M262 44v52M236 70h52M244 52l36 36M280 52l-36 36"/></g><path fill="#2c9c6e" d="M168 106c-30-4-46-24-46-50 28 0 48 18 46 50z"/><path fill="#5fbd94" d="M176 106c-12-26-4-50 18-62 14 24 8 48-18 62z"/></svg></div>
+        <div>
+          <h3>Evitar el tabaco y el alcohol</h3>
+          <p>Para la OMS no existe una cantidad de alcohol libre de riesgo. Y dejar de fumar trae beneficios a cualquier edad, incluso después de muchos años.</p>
+          <div class="para-quien">
+            <div><h4>Si eres joven</h4><p>Lo más fácil es no empezar, y eso incluye los vapeadores. Decir que no también es un plan.</p></div>
+            <div><h4>Si eres adulto</h4><p>Pon una fecha para dejarlo, cuéntasela a alguien y pide apoyo en tu centro de salud.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="habito">
+        <div class="dibujo"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#c9ecd9"/><circle cx="200" cy="130" r="112" fill="#e4f6ec"/><path fill="#f47c83" d="M52 262c0-62 24-98 64-98s64 36 64 98z"/><circle cx="116" cy="122" r="36" fill="#8d5a3f"/><path fill="#16332f" d="M76 130c-6-40 18-58 42-56 28 0 42 22 36 46-18-4-30-12-38-24-8 16-22 28-40 34z"/><path fill="#37437f" d="M220 262c0-62 24-98 64-98s64 36 64 98z"/><circle cx="284" cy="122" r="36" fill="#e0a37c"/><path fill="#eef1f0" d="M248 118c-2-30 16-46 38-46s40 18 36 46c-8-12-20-20-36-20s-30 8-38 20z"/><g fill="none" stroke="#16332f" stroke-width="4" stroke-linecap="round"><path d="M112 138q10 9 20 0M268 138q10 9 20 0"/></g><g fill="#16332f"><circle cx="112" cy="124" r="3.5"/><circle cx="134" cy="124" r="3.5"/><circle cx="266" cy="124" r="3.5"/><circle cx="288" cy="124" r="3.5"/></g><g fill="none" stroke="#16332f" stroke-width="3"><circle cx="266" cy="124" r="10"/><circle cx="288" cy="124" r="10"/></g><path fill="#8a5a44" d="M0 248h400v52H0z"/><g fill="#fff"><path d="M150 212h38v24a12 12 0 0 1-12 12h-14a12 12 0 0 1-12-12zM212 212h38v24a12 12 0 0 1-12 12h-14a12 12 0 0 1-12-12z"/></g><path fill="none" stroke="#fff" stroke-width="5" d="M150 218c-14 0-14 18 0 18M250 218c14 0 14 18 0 18"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M169 200c-6-8 6-12 0-20M231 200c-6-8 6-12 0-20"/></svg></div>
+        <div>
+          <h3>Cultivar a tu gente</h3>
+          <p>Una de cada seis personas en el mundo se siente sola. Las relaciones cercanas se asocian con mejor salud y una vida más larga.</p>
+          <div class="para-quien">
+            <div><h4>Si eres joven</h4><p>Cambia un rato de chat por un plan en persona. Si algo te pesa, háblalo con alguien de confianza.</p></div>
+            <div><h4>Si eres adulto</h4><p>Agenda una llamada o un café fijo a la semana. Un grupo de caminata suma dos hábitos a la vez.</p></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="longevidad" id="longevidad">
+    <div class="ancho">
+      <h2>Más de diez años de diferencia</h2>
+      <p class="intro">Investigadores de Harvard siguieron a más de 120.000 personas en Estados Unidos durante cerca de 30 años. Esto estimaron que viviría alguien de 50 años según sus hábitos.</p>
+
+      <div class="comparacion">
+        <div>
+          <h3>Mujeres</h3>
+          <div class="barra"><span>Ningún hábito</span><div class="barra-pista"><div class="barra-color" style="--v:.79"></div><b>79 años</b></div></div>
+          <div class="barra todos"><span>Los cinco hábitos</span><div class="barra-pista"><div class="barra-color" style="--v:.931"></div><b>93,1 años</b></div></div>
+        </div>
+        <div>
+          <h3>Hombres</h3>
+          <div class="barra"><span>Ningún hábito</span><div class="barra-pista"><div class="barra-color" style="--v:.755"></div><b>75,5 años</b></div></div>
+          <div class="barra todos"><span>Los cinco hábitos</span><div class="barra-pista"><div class="barra-color" style="--v:.876"></div><b>87,6 años</b></div></div>
+        </div>
+      </div>
+      <p class="nota">Los cinco factores del estudio fueron no fumar, comer bien, hacer al menos 30 minutos diarios de actividad, mantener un peso saludable y beber poco alcohol. No son idénticos a los cinco de esta página. El estudio muestra una asociación, no una garantía para cada persona.</p>
+
+      <div class="dejar">
+        <h3>Dejar de fumar suma años a cualquier edad</h3>
+        <ol>
+          <li><strong>Casi 10 años</strong>si lo dejas hacia los 30</li>
+          <li><strong>9 años</strong>si lo dejas hacia los 40</li>
+          <li><strong>6 años</strong>si lo dejas hacia los 50</li>
+          <li><strong>3 años</strong>si lo dejas hacia los 60</li>
+        </ol>
+        <p class="nota">Esperanza de vida ganada frente a seguir fumando, según la OMS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="registro" id="semana">
+    <div class="ancho">
+      <h2>Mi semana</h2>
+      <p class="intro">Marca lo que hiciste cada día. Se guarda solo en este navegador; nadie más lo ve.</p>
+      <table>
+        <thead><tr id="dias"><th scope="col">Hábito</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+      <div class="registro-pie">
+        <p id="resumen" role="status"></p>
+        <button class="boton" type="button" id="borrar">Empezar semana nueva</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" id="fuentes">
+  <div class="ancho">
+    <div>
+      <h2>Fuentes</h2>
+      <ul>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">OMS: actividad física</a></li>
+        <li><a href="https://www.who.int/europe/publications/i/item/9789240014886">OMS: directrices de actividad física por edad</a></li>
+        <li><a href="https://www.cdc.gov/sleep/about/index.html">CDC: horas de sueño por edad</a></li>
+        <li><a href="https://medlineplus.gov/spanish/ency/article/007490.htm">MedlinePlus: cada cuánto medir la presión arterial</a></li>
+        <li><a href="https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-3280-de-2018.pdf">Minsalud Colombia: controles de salud por edad (Resolución 3280)</a></li>
+        <li><a href="https://www.who.int/health-topics/healthy-diet">OMS: alimentación saludable</a></li>
+        <li><a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation">OMS: beneficios de dejar de fumar</a></li>
+        <li><a href="https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health">OMS: alcohol y salud</a></li>
+        <li><a href="https://www.who.int/groups/commission-on-social-connection">OMS: conexión social</a></li>
+        <li><a href="https://www.nih.gov/news-events/nih-research-matters/healthy-habits-can-lengthen-life">NIH: estudio de Harvard sobre hábitos y años de vida</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Antes de empezar</h2>
+      <p>Esta página es informativa y no reemplaza la consulta médica. Si tienes una enfermedad, estás en embarazo o llevas mucho tiempo sin hacer ejercicio, habla primero con un profesional de la salud.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
